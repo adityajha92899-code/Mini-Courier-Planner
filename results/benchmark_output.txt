@@ -1,0 +1,9 @@
+Running benchmark (this can take ~30 seconds for the largest size)...
+n=   10 | merge=0.00001s knap=0.00003s dijkstra(all)=0.00003s tsp=0.00000s | checks=PASS
+n=   50 | merge=0.00009s knap=0.00075s dijkstra(all)=0.00029s tsp=0.00002s | checks=PASS
+n=  100 | merge=0.00022s knap=0.00303s dijkstra(all)=0.00128s tsp=0.00008s | checks=PASS
+n=  250 | merge=0.00088s knap=0.03021s dijkstra(all)=0.00887s tsp=0.00090s | checks=PASS
+n=  500 | merge=0.00192s knap=0.18502s dijkstra(all)=0.03824s tsp=0.00215s | checks=PASS
+n= 1000 | merge=0.00343s knap=0.67948s dijkstra(all)=0.21410s tsp=0.00634s | checks=PASS
+
+Saved: results\runtime_results.csv, results\runtime_chart.png, results\optimization_comparison.png

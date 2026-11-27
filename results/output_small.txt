@@ -1,0 +1,67 @@
+================================================================
+ MINI-COURIER PLANNER   dataset = small
+================================================================
+Parcels: 8 | Graph nodes: 7 (depot = node 0) | Vehicle capacity: 20 kg
+
+--- STEP 1: Parcels BEFORE sorting (input order) ---
+  ID      Weight Priority Deadline  Dest
+  P0001        6        3       26     6
+  P0002        1        2       35     1
+  P0003        6       10        4     5
+  P0004        4        1        6     4
+  P0005        7        2       16     1
+  P0006        9        7        4     5
+  P0007        2        4       41     6
+  P0008       10        1       37     5
+
+--- STEP 2: Parcels AFTER Merge Sort (earliest deadline, then highest priority) ---
+  ID      Weight Priority Deadline  Dest
+  P0003        6       10        4     5
+  P0006        9        7        4     5
+  P0004        4        1        6     4
+  P0005        7        2       16     1
+  P0001        6        3       26     6
+  P0002        1        2       35     1
+  P0008       10        1       37     5
+  P0007        2        4       41     6
+
+--- STEP 3: Box filling with 0/1 Knapsack (Dynamic Programming) ---
+  DP table  (rows = parcels considered, columns = capacity 0..20)
+             0   1   2   3   4   5   6   7   8   9  10  11  12  13  14  15  16  17  18  19  20
+  none       0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0
+  P0003      0   0   0   0   0   0  10  10  10  10  10  10  10  10  10  10  10  10  10  10  10
+  P0006      0   0   0   0   0   0  10  10  10  10  10  10  10  10  10  17  17  17  17  17  17
+  P0004      0   0   0   0   1   1  10  10  10  10  11  11  11  11  11  17  17  17  17  18  18
+  P0005      0   0   0   0   1   1  10  10  10  10  11  11  11  12  12  17  17  17  17  18  18
+  P0001      0   0   0   0   1   1  10  10  10  10  11  11  13  13  13  17  17  17  17  18  18
+  P0002      0   2   2   2   2   3  10  12  12  12  12  13  13  15  15  17  19  19  19  19  20
+  P0008      0   2   2   2   2   3  10  12  12  12  12  13  13  15  15  17  19  19  19  19  20
+  P0007      0   2   4   6   6   6  10  12  14  16  16  16  16  17  17  19  19  21  23  23  23
+  Best total priority value : 23
+  Total weight loaded       : 18 / 20 kg
+  Parcels selected (4):
+  ID      Weight Priority Deadline  Dest
+  P0003        6       10        4     5
+  P0006        9        7        4     5
+  P0002        1        2       35     1
+  P0007        2        4       41     6
+  Left for a later trip     : 4 parcels -> P0004, P0005, P0001, P0008
+
+--- STEP 4: Shortest paths from the depot (Dijkstra) ---
+  depot -> 1    distance   65   path: 0 -> 1
+  depot -> 5    distance  112   path: 0 -> 1 -> 5
+  depot -> 6    distance   21   path: 0 -> 6
+
+--- STEP 5: Delivery route (Nearest-Neighbour TSP) ---
+  Stops to visit : 3 -> 1, 5, 6
+  Route sequence : 0 -> 6 -> 1 -> 5 -> 0
+  Total route length : 266
+  Road nodes driven  : 7
+
+--- STEP 6: Runtime of each step in this run ---
+  Merge Sort                  0.0348 ms
+  Knapsack DP                 0.0357 ms
+  Dijkstra (all stops)        0.0567 ms
+  Nearest-Neighbour TSP       0.0169 ms
+
+Route map saved to results/route_small.png

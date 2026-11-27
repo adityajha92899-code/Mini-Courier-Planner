@@ -1,0 +1,19 @@
+test_matches_floyd_warshall (tests.test_algorithms.TestDijkstra.test_matches_floyd_warshall) ... ok
+test_negative_weight_rejected (tests.test_algorithms.TestDijkstra.test_negative_weight_rejected) ... ok
+test_small_known_graph (tests.test_algorithms.TestDijkstra.test_small_known_graph) ... ok
+test_unreachable_node (tests.test_algorithms.TestDijkstra.test_unreachable_node) ... ok
+test_small_dataset_end_to_end (tests.test_algorithms.TestFullPipeline.test_small_dataset_end_to_end) ... ok
+test_known_example (tests.test_algorithms.TestKnapsack.test_known_example) ... ok
+test_matches_brute_force (tests.test_algorithms.TestKnapsack.test_matches_brute_force) ... ok
+test_zero_capacity (tests.test_algorithms.TestKnapsack.test_zero_capacity) ... ok
+test_does_not_modify_input (tests.test_algorithms.TestMergeSort.test_does_not_modify_input) ... ok
+test_empty_and_single (tests.test_algorithms.TestMergeSort.test_empty_and_single) ... ok
+test_is_stable (tests.test_algorithms.TestMergeSort.test_is_stable) ... ok
+test_matches_python_sorted_on_random_lists (tests.test_algorithms.TestMergeSort.test_matches_python_sorted_on_random_lists) ... ok
+test_points_on_a_line (tests.test_algorithms.TestTSP.test_points_on_a_line) ... ok
+test_route_valid_and_length_consistent (tests.test_algorithms.TestTSP.test_route_valid_and_length_consistent) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.013s
+
+OK

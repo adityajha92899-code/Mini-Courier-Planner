@@ -1,0 +1,82 @@
+================================================================
+ MINI-COURIER PLANNER   dataset = medium
+================================================================
+Parcels: 100 | Graph nodes: 51 (depot = node 0) | Vehicle capacity: 259 kg
+
+--- STEP 1: Parcels BEFORE sorting (input order) ---
+  ID      Weight Priority Deadline  Dest
+  P0001       11        2        2    48
+  P0002        5        4       15     9
+  P0003       12        2       44    48
+  P0004       15        9        6    38
+  P0005        7        1        2     6
+  P0006        4        4       33    39
+  P0007        1        9       13    46
+  P0008       11        9       27    15
+  P0009        8       10       18     1
+  P0010       13        3       45    28
+  ... (90 more)
+
+--- STEP 2: Parcels AFTER Merge Sort (earliest deadline, then highest priority) ---
+  ID      Weight Priority Deadline  Dest
+  P0048       13        9        1    39
+  P0078       11        9        1     6
+  P0099       15        2        1    30
+  P0049        6        8        2     8
+  P0060        2        6        2    38
+  P0001       11        2        2    48
+  P0005        7        1        2     6
+  P0093       10       10        3    40
+  P0014       10        5        3    47
+  P0018       12        2        3    43
+  ... (90 more)
+
+--- STEP 3: Box filling with 0/1 Knapsack (Dynamic Programming) ---
+  Best total priority value : 355
+  Total weight loaded       : 259 / 259 kg
+  Parcels selected (51):
+  ID      Weight Priority Deadline  Dest
+  P0048       13        9        1    39
+  P0078       11        9        1     6
+  P0049        6        8        2     8
+  P0060        2        6        2    38
+  P0093       10       10        3    40
+  P0052        2        8        5    49
+  P0063        1        4        5     3
+  P0019        4        5        6    15
+  P0100       10       10        7     5
+  P0045        3        9        7    41
+  P0015        8        9        8    25
+  P0066        4        9        9    47
+  P0031        7        8       10    17
+  P0011        6        5       10    14
+  P0054        8        9       11    17
+  ... (36 more)
+  Left for a later trip     : 49 parcels
+
+--- STEP 4: Shortest paths from the depot (Dijkstra) ---
+  depot -> 1    distance  112   path: 0 -> 1
+  depot -> 3    distance   65   path: 0 -> 2 -> 3
+  depot -> 4    distance   13   path: 0 -> 4
+  depot -> 5    distance   80   path: 0 -> 5
+  depot -> 6    distance   12   path: 0 -> 6
+  depot -> 8    distance   93   path: 0 -> 2 -> 3 -> 8
+  depot -> 9    distance   85   path: 0 -> 2 -> 3 -> 9
+  depot -> 13   distance   92   path: 0 -> 5 -> 13
+  depot -> 14   distance  105   path: 0 -> 5 -> 45 -> 14
+  depot -> 15   distance   67   path: 0 -> 2 -> 15
+  ... (22 more stops)
+
+--- STEP 5: Delivery route (Nearest-Neighbour TSP) ---
+  Stops to visit : 32 -> 1, 3, 4, 5, 6, 8, 9, 13, 14, 15, 16, 17, 18, 24, 25, 26, 28, 29, 30, 31, 32, 35, 36, 38, 39, ... (7 more)
+  Route sequence : 0 -> 47 -> 6 -> 26 -> 4 -> 18 -> 32 -> 16 -> 40 -> 28 -> 5 -> 13 -> 14 -> 49 -> 3 -> 38 -> 17 -> 24 -> 41 -> 15 -> ... (14 more)
+  Total route length : 999
+  Road nodes driven  : 68
+
+--- STEP 6: Runtime of each step in this run ---
+  Merge Sort                  0.2655 ms
+  Knapsack DP                 5.1136 ms
+  Dijkstra (all stops)        1.8724 ms
+  Nearest-Neighbour TSP       0.1039 ms
+
+Route map saved to results/route_medium.png
